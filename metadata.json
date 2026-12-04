@@ -1,0 +1,6 @@
+{
+  "name": "ShadowTrace",
+  "description": "AI-powered software supply-chain attack detector with static capability analysis, calibrated hybrid risk scoring, blast-radius graph mapping, CycloneDX SBOM generation, and cryptographic audit verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

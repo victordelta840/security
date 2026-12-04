@@ -1,0 +1,29 @@
+# ShadowTrace Windows 64-bit EXE Build Requirements (Python 3.11)
+# Uses ONNX Runtime (CPU) instead of PyTorch/TensorFlow to keep the EXE compact & fast.
+# Exact pinned versions for reproducible PyInstaller builds (no UPX packing).
+
+# Packaging Tool
+pyinstaller==6.10.0
+
+# GUI (Quick Heal + Jarvis Dual-Theme Desktop Interface)
+PySide6==6.7.2
+
+# Lightweight Deep Learning Inference (CPU-only ONNX Runtime)
+onnxruntime==1.19.2
+numpy==1.26.4
+
+# Voice Engine & Fuzzy Intent Matching
+SpeechRecognition==3.10.4
+pyttsx3==2.90
+rapidfuzz==3.9.6
+
+# Cloud AI Assistant (Opt-In Claude API + Windows Credential Manager Keychain)
+anthropic==0.34.2
+keyring==25.4.1
+
+# CLI Formatting
+click==8.1.7
+rich==13.7.1
+
+# Testing
+pytest==8.3.2

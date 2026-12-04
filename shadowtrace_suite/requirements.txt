@@ -1,0 +1,33 @@
+# ShadowTrace Companion Suite — Pinned Requirements
+# Target runtime verified in workspace: Python 3.11.2
+#
+# Phase 1 (Architecture, Adapters, Config, Logging) uses ONLY the Python 3.11
+# standard library so Safe Mode works with zero third-party dependencies.
+#
+# The pinned dependencies below are reserved for Phases 2-7 (GUI, CLI, Voice,
+# Deep Learning, and Testing) and use exact versions for reproducible builds.
+
+# Phase 2: GUI & Jarvis Interface
+PySide6==6.7.2
+
+# Phase 3: CLI
+click==8.1.7
+rich==13.7.1
+
+# Phase 4: Voice Engine & Intent Parser
+SpeechRecognition==3.10.4
+pyttsx3==2.90
+rapidfuzz==3.9.6
+
+# Phase 6: Deep Learning Module & Training Scripts
+numpy==1.26.4
+scikit-learn==1.5.1
+torch==2.4.0
+
+# Task 7: Cloud LLM Assistant (Official Anthropic Claude SDK + OS Keychain)
+anthropic==0.34.2
+keyring==25.4.1
+
+# Phase 7: Automated Unit & Integration Testing
+pytest==8.3.2
+pytest-cov==5.0.0

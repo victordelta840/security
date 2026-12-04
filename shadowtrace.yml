@@ -1,0 +1,39 @@
+# ShadowTrace Supply-Chain Security Policy-as-Code
+# Exit codes: 0 = ALLOW | 10 = WARN | 20 = BLOCK | 30 = ANALYZER ERROR
+version: "1.3.0"
+
+thresholds:
+  tau_warn: 0.35
+  tau_block: 0.72
+  composite_warn: 0.25
+  composite_block: 0.55
+
+severity_actions:
+  LOW: ALLOW
+  MEDIUM: WARN
+  HIGH: BLOCK
+  CRITICAL: BLOCK
+
+ecosystem_overrides:
+  npm:
+    tau_block: 0.72
+    require_provenance: false
+  pypi:
+    tau_block: 0.7
+    require_provenance: false
+  github-actions:
+    tau_block: 0.65
+    require_provenance: false
+
+on_analyzer_error: "fail-closed-on-evidence"
+
+internal_namespaces:
+  - "@zeal-internal/"
+  - "corp-billing-"
+
+allowlist:
+  - id: "al-001"
+    purl_pattern: "pkg:npm/esbuild@0.25.*"
+    owner: "devsecops-lead@zeal.edu.invalid"
+    justification: "Verified native postinstall binary download with pinned integrity hash."
+    expires_at: "2027-03-31"
